@@ -83,6 +83,8 @@ The instruments.json file contains an array of objects in which each object cont
 
 ## global_attributes.json
 
+This file contains a dictionary of global attribute keys mapped to their values.  The attributes listed below are from both the [CF specification](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/cf-conventions.html) and Unidata's [ACDD specfication](https://www.unidata.ucar.edu/software/thredds/current/netcdf-java/metadata/DataDiscoveryAttConvention.html):
+
     {
         "Conventions": "CF-1.6, COARDS, ACDD-1.3",
         "acknowledgment": "Funding provided by the National Science Foundation",
@@ -150,6 +152,24 @@ The instruments.json file contains an array of objects in which each object cont
         "time_coverage_start": " ",
         "title": " "
     }
+
+All of the entries in this dictionary are added to each NetCDF file as a global attribute.  If you would like to add an additional global attribute all you need to do is add it to the dictionary.  The following global attributes (contained in the above example file) are automatically created/populated during the NetCDF writing process:
+
++ cdm_data_type
++ history
++ featureType
++ geospatial_bounds
++ geospatial_lat_max
++ geospatial_lat_min
++ geospatial_lon_max
++ geospatial_lon_min
++ geospatial_vertical_max
++ geospatial_vertical_min
++ id
++ time_coverage_duration
++ time_coverage_end
++ time_coverage_start
++ title
 
 ## sensor_defs.json
 
