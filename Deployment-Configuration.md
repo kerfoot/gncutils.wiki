@@ -16,7 +16,9 @@ This information is contained in 4 json configuration files:
     + [profile-sensor_defs.json](#profilesensor_defsjson)
     + [trajectory-sensor_defs.json](#trajectorysensor_defsjson)
 
-Here's what you need to know about each one and how to configure them.  Templates for each one of these file can be found in [/gncutils/resources/config-templates](https://github.com/kerfoot/gncutils/tree/master/resources/config-templates)
+Here's what you need to know about each one and how to configure them.  Templates for each one of these file can be found in [/gncutils/resources/config-templates](https://github.com/kerfoot/gncutils/tree/master/resources/config-templates).
+
+<b>The structure of these files should not be changed however, the contents should be modified to reflect the glider and deployment specific characteristics.<b>
 
 ## deployment.json
 
@@ -42,7 +44,9 @@ The deployment.json file stores information specific to the deployment that is b
 
 ## instruments.json
 
-The instruments.json file contains an array of objects in which each object contains information about a specific payload sensor on the glider.  Here's an example instrument.json file:
+The instruments.json file contains an array of objects in which each object contains information about a specific payload sensor on the glider.  
+
+Here's an example instrument.json file:
 
     [
         {
@@ -80,6 +84,8 @@ The instruments.json file contains an array of objects in which each object cont
             }
         }
     ]
+
+The <b><i>nc_var_name</i></b> field contains the name of the variable to be written to the NetCDF files.  All instrument variables are scalar container variables that store metadata about the instrument.  The metadata is stored in the <b><i>attrs</i></b> dictionary that maps variable attribute names to their values.  Each instrument must have a separate entry in the array.
 
 ## global_attributes.json
 
