@@ -9,7 +9,144 @@ Aside from the source glider data files, [gncutils](https://github.com/kerfoot/g
 
 This information is contained in 4 json configuration files:
 
-+ [deployment.json](https://github.com/kerfoot/gncutils/blob/master/resources/config-templates/deployment.json)
-+ [instruments.json](https://github.com/kerfoot/gncutils/blob/master/resources/config-templates/instruments.json)
-+ [global_attributes.json](https://github.com/kerfoot/gncutils/blob/master/resources/config-templates/global_attributes.json)
-+ *-sensor_defs.json, for which there are 2 possible filenames: [trajectory-sensor_defs.json](https://github.com/kerfoot/gncutils/blob/master/resources/config-templates/trajectory-sensor_defs.json) and [profile-sensor_defs.json](https://github.com/kerfoot/gncutils/blob/master/resources/config-templates/profile-sensor_defs.json)
++ [deployment.json](#deploymentjson)
++ [instruments.json](#instrumentsjson)
++ [global_attributes.json](#global_attributesjson)
++ [*-sensor_defs.json](#sensor_defsjson)
+
+Here's what you need to know about each one and how to configure them.  Templates for each one of these file can be found in [/gncutils/resources/config-templates](https://github.com/kerfoot/gncutils/tree/master/resources/config-templates)
+
+## deployment.json
+
+The deployment.json file stores information specific to the deployment that is being processed.  Here's an example of a deployment.json file:
+
+    {
+        "glider": "ru26d",
+        "trajectory_datetime": " ",
+        "trajectory_name": "2017-12-11 09:20Z",
+        "global_attributes": {
+            "wmo_id": "7801502",
+            "deployment_number" : 528
+        },
+        "platform": {
+            "type": "platform",
+            "id": "ru26d",
+            "wmo_id": "7801502",
+            "long_name": "Slocum G2 Glider ru26d",
+            "comment": "Slocum Glider ru26d",
+            "type": "platform"
+        }
+    }
+
+## instruments.json
+
+The instruments.json file contains an array of objects in which each object contains information about a specific payload sensor on the glider.  Here's an example instrument.json file:
+
+    [
+        {
+            "nc_var_name": "instrument_ctd",
+            "type": "i4",
+            "attrs": {
+                "serial_number": "156",
+                "make_model": "Sea-Bird GPCTD",
+                "comment": "Slocum Glider ru26d CTD",
+                "long_name": "Pumped Conductivity, Temperature, Depth (CTD) Sensor",
+                "calibration_date": " ",
+                "user_calibrated": "",
+                "factory_calibrated": " ",
+                "calibration_report": "",
+                "type": "instrument",
+                "platform": "platform",
+                "deployment" : 528
+            }
+        },
+        {
+            "nc_var_name": "instrument_flbbcd",
+            "type": "i4",
+            "attrs": {
+                "serial_number": "3326",
+                "make_model": "Sea-Bird Scientific ECO puck",
+                "comment": "The ECO FLbb–FD/bb-2K fluorometer",
+                "long_name": "ECO FLbb-FD/bb-2K",
+                "calibration_date": " ",
+                "user_calibrated": "",
+                "factory_calibrated": " ",
+                "calibration_report": "",
+                "type": "instrument",
+                "platform": "platform",
+                "deployment" : 528
+            }
+        }
+    ]
+
+## global_attributes.json
+
+    {
+        "Conventions": "CF-1.6, COARDS, ACDD-1.3",
+        "acknowledgment": "Funding provided by the National Science Foundation",
+        "cdm_data_type": "trajectory",
+        "comment": "Glider deployed and piloted by Rutgers University Coastal Ocean Observation Lab",
+        "contributor_name": "Oscar Schofield, David Aragon, Chip Haldeman, Laura Palamara, John Kerfoot",
+        "contributor_role": "Principal Investigator, Glider Pilot, Glider Pilot, Data Manager, Data Manager",
+        "creator_email": "kerfoot@marine.rutgers.edu",
+        "creator_institution": "Rutgers University Coastal Ocean Observing Laboratory",
+        "creator_name": "John Kerfoot",
+        "creator_type": "person",
+        "creator_url": "https://www.whoi.edu/ooi_cgsn/",
+        "date_created": " ",
+        "date_issued": " ",
+        "date_metadata_modified": " ",
+        "date_modified": " ",
+        "featureType": "Trajectory",
+        "geospatial_bounds": " ",
+        "geospatial_bounds_crs": "EPSG:4326",
+        "geospatial_bounds_vertical_crs": "EPSG:5831",
+        "geospatial_lat_max": " ",
+        "geospatial_lat_min": " ",
+        "geospatial_lat_resolution": "0.00001 degree",
+        "geospatial_lat_units": "degree_north",
+        "geospatial_lon_max": " ",
+        "geospatial_lon_min": " ",
+        "geospatial_lon_resolution": "0.00001 degree",
+        "geospatial_lon_units": "degree_east",
+        "geospatial_vertical_max": " ",
+        "geospatial_vertical_min": " ",
+        "geospatial_vertical_positive": "down",
+        "geospatial_vertical_resolution": " ",
+        "geospatial_vertical_units": "EPSG:5831",
+        "history": " ",
+        "id": " ",
+        "institution": "Woods Hole Oceanographic Institution",
+        "instrument": "In Situ/Laboratory Instruments > Profilers/Sounders > CTD",
+        "instrument_vocabulary": "NASA/GCMD Instrument Keywords Version 8.5",
+        "keywords": "Oceans > Ocean Pressure > Water Pressure, Oceans > Ocean Temperature > Water Temperature, Oceans > Salinity/Density > Conductivity, Oceans > Salinity/Density > Density, Oceans > Salinity/Density > Salinity",
+        "keywords_vocabulary": "NASA/GCMD Earth Sciences Keywords Version 8.5",
+        "license": "This data may be redistributed and used without restriction.  Data provided as is with no expressed or implied assurance of quality assurance or quality control",
+        "metadata_link": " ",
+        "naming_authority": "edu.rutgers.marine.rucool",
+        "ncei_template_version": "NCEI_NetCDF_Trajectory_Template_v2.0",
+        "platform": "In Situ Ocean-based Platforms > AUVS > Autonomous Underwater Vehicles",
+        "platform_type": "Slocum Glider",
+        "platform_vocabulary": "NASA/GCMD Platforms Keywords Version 8.5",
+        "processing_level": "Slocum glider data from the native data file format. No quality control provided",
+        "product_version": " ",
+        "program": "LTER",
+        "project": "Long Term Ecological Research Program",
+        "publisher_email": "kerfoot@marine.rutgers.edu",
+        "publisher_institution": "Rutgers University",
+        "publisher_name": "John Kerfoot",
+        "publisher_type": "person",
+        "publisher_url": "https://rucool.marine.rutgers.edu",
+        "references": " ",
+        "sea_name": "Southern Ocean",
+        "source": "Observational data from a profiling glider",
+        "standard_name_vocabulary": "CF Standard Name Table v27",
+        "summary": "The purpose of this glider deployment is to survey the waters off the Palmer Peninsula.",
+        "time_coverage_duration": " ",
+        "time_coverage_end": " ",
+        "time_coverage_resolution": " ",
+        "time_coverage_start": " ",
+        "title": " "
+    }
+
+## sensor_defs.json
