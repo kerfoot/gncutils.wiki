@@ -116,7 +116,7 @@ The instruments.json file contains an array of objects in which each object cont
         "geospatial_vertical_units": "EPSG:5831",
         "history": " ",
         "id": " ",
-        "institution": "Woods Hole Oceanographic Institution",
+        "institution": "Rutgers University Center for Ocean Observing Leadership",
         "instrument": "In Situ/Laboratory Instruments > Profilers/Sounders > CTD",
         "instrument_vocabulary": "NASA/GCMD Instrument Keywords Version 8.5",
         "keywords": "Oceans > Ocean Pressure > Water Pressure, Oceans > Ocean Temperature > Water Temperature, Oceans > Salinity/Density > Conductivity, Oceans > Salinity/Density > Density, Oceans > Salinity/Density > Salinity",
