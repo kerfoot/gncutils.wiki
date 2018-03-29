@@ -13,6 +13,8 @@ This information is contained in 4 json configuration files:
 + [instruments.json](#instrumentsjson)
 + [global_attributes.json](#global_attributesjson)
 + [*-sensor_defs.json](#sensor_defsjson)
+    + [profile-sensor_defs.json](#profilesensor_defsjson)
+    + [trajectory-sensor_defs.json](#trajectorysensor_defsjson)
 
 Here's what you need to know about each one and how to configure them.  Templates for each one of these file can be found in [/gncutils/resources/config-templates](https://github.com/kerfoot/gncutils/tree/master/resources/config-templates)
 
@@ -150,3 +152,7 @@ The instruments.json file contains an array of objects in which each object cont
     }
 
 ## sensor_defs.json
+
+### profile-sensor_defs.json
+
+### trajectory-sensor_defs.json
