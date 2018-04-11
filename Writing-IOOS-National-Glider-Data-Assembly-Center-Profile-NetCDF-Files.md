@@ -1,1 +1,1 @@
-> [Wiki](https://github.com/kerfoot/gncutils/wiki) ▸ [Writing NetCDF Files](https://github.com/kerfoot/gncutils/wiki/Writing-NetCDF-Files) ▸ **Writing IOOS National Glider Data Assembly Center Profile NetCDF Files**
+> [Wiki](https://github.com/kerfoot/gncutils/wiki) ▸ [Writing NetCDF Files](https://github.com/kerfoot/gncutils/wiki/Writing-NetCDF-Files) ▸ **Writing IOOS National Glider Data Assembly Center NetCDF Files**
