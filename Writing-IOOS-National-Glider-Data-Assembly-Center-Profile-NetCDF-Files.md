@@ -15,6 +15,7 @@ The tests can be run using by doing the following:
     > source activate gncutils
     > ./gncutils/scripts/dba_to_ngdac_profile_nc.py -p 1 \
         -o ./gncutils/tests/ru29-20161105T0131/data/out/nc/ngdac \
+        ./gncutils/tests/ru29-20161105T0131/config/ngdac/ \
         ./gncutils/tests/ru29-20161105T0131/data/in/ascii/dbd/*.dat
 
 Here's the output:
