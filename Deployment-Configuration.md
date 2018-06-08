@@ -15,6 +15,7 @@ This information is contained in 4 json configuration files:
 + [*-sensor_defs.json](#sensor_defsjson)
     + [profile-sensor_defs.json](#profilesensor_defsjson)
     + [trajectory-sensor_defs.json](#trajectorysensor_defsjson)
+    + [ngdac-sensor_defs.json](#ngdacsensor_defsjson)
 
 Here's what you need to know about each one and how to configure them.  Templates for each one of these file can be found in [/gncutils/resources/config-templates](https://github.com/kerfoot/gncutils/tree/master/resources/config-templates).
 
@@ -179,6 +180,47 @@ All of the entries in this dictionary are added to each NetCDF file as a global 
 
 ## sensor_defs.json
 
+The sensor definitions file defines NetCDF variable definitions and the mapping of the native glider data file sensor/variable names to the corresponding NetCDF variable name.  The [JSON](https://www.json.org/) file contains a dictionary of dictionaries in which each key of the dictionary maps a native glider data file sensor name to it's NetCDF equivalent (**nc_var_name)**.  The general format is as follows:
+
+    {
+        "llat_time": {
+            "attrs": {
+                "axis": "T",
+                "calendar": "gregorian",
+                "standard_name": "time",
+                "units": "seconds since 1970-01-01T00:00:00Z",
+                "valid_max": 2147483647,
+                "valid_min": 0,
+                "_FillValue": NaN
+            },
+            "dimension": "time",
+            "is_dimension": true,
+            "dimension_length": null,
+            "nc_var_name": "time",
+            "type": "f8"
+        },
+        ...
+    }
+
+Where the key name (<b>llat_time</b>) is the raw glider data file sensor name.  All additional keys and their functions are defined below:
+
++ <b>attrs</b>: dictionary that contains the NetCDF variable attributes.  You may place any additional attribute here and it will be added to the variable's attributes (<b>with the exception of _FillValue and missing_value, see below)
+
+    + A <b>_FillValue</b> or <b>missing_value</b> attribute is used to create the variable's fill value.
+    + <b>dimension</b>: The variable's dimension name.
+    + <b>is_dimension</b>: boolean designating whether the variable is also a dimension.
+    + <b>dimension_length</b>: don't modify.
+    + <b>nc_var_name</b>: name of the variable in the NetCDF file
+    + <b>dtype</b>: [numpy data type](https://docs.scipy.org/doc/numpy-1.13.0/user/basics.types.html)
+
 ### profile-sensor_defs.json
 
+[Example](https://github.com/kerfoot/gncutils/blob/master/resources/config-templates/profile-sensor_defs.json)
+
 ### trajectory-sensor_defs.json
+
+[Example](https://github.com/kerfoot/gncutils/blob/master/resources/config-templates/trajectory-sensor_defs.json)
+
+### ngdac-sensor_defs.json
+
+[Example](https://github.com/kerfoot/gncutils/blob/master/resources/config-templates/ngdac-sensor_defs.json)
