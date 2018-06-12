@@ -4,7 +4,7 @@ Welcome to the gncutils wiki!
 + [Glider Background & Terminology](#background)
 + [Slocum Glider Data Primer](#slocum-glider-data-primer)
 + [Deployment Configuration](https://github.com/kerfoot/gncutils/wiki/Deployment-Configuration)
-+ [Source Glider File Format]()
++ [Source Glider File Parser Format](https://github.com/kerfoot/gncutils/wiki/Source-Glider-File-Parser-Format)
 + [Writing Trajectory NetCDF Files](https://github.com/kerfoot/gncutils/wiki/Writing-Trajectory-NetCDF-Files)
 + [Writing Profile NetCDF Files](https://github.com/kerfoot/gncutils/wiki/Writing-Profile-NetCDF-Files)
 
