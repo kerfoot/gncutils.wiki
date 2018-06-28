@@ -180,7 +180,7 @@ All of the entries in this dictionary are added to each NetCDF file as a global 
 
 ## sensor_defs.json
 
-The sensor definitions file defines NetCDF variable definitions and the mapping of the native glider data file sensor/variable names to the corresponding NetCDF variable name.  The [JSON](https://www.json.org/) file contains a dictionary of dictionaries in which each key of the dictionary maps a native glider data file sensor name to it's NetCDF equivalent (**nc_var_name)**.  The general format is as follows:
+The sensor definitions file defines NetCDF variable definitions and the mapping of the native glider data file sensor/variable names to the corresponding NetCDF variable name.  The [JSON](https://www.json.org/) file contains a dictionary of dictionaries in which each key of the dictionary maps a native glider data file sensor name to it's NetCDF equivalent (**nc_var_name**).  The general format is as follows:
 
     {
         "llat_time": {
@@ -212,6 +212,14 @@ Where the key name (<b>llat_time</b>) is the raw glider data file sensor name.  
     + <b>dimension_length</b>: don't modify.
     + <b>nc_var_name</b>: name of the variable in the NetCDF file
     + <b>dtype</b>: [numpy data type](https://docs.scipy.org/doc/numpy-1.13.0/user/basics.types.html)
+
+The following raw glider sensor names are required to be present in the [Raw Glider File Parser Output](https://github.com/kerfoot/gncutils/wiki/Source-Glider-File-Parser-Format) and are used by [TrajectoryNetCDFWriter](https://github.com/kerfoot/gncutils/blob/master/gncutils/TrajectoryNetCDFWriter.py) and [ProfileNetCDFWriter](https://github.com/kerfoot/gncutils/blob/master/gncutils/ProfileNetCDFWriter.py) classes to populate specific NetCDF variables (**profile_time**, **profile_lat**, **profile_lon**) as well as global attributes beginning with **geospatial_** and **time_coverage_**.  See [documentation on raw glider file parser output](https://github.com/kerfoot/gncutils/wiki/Source-Glider-File-Parser-Format) for more information:
+
++ **llat_time**
++ **llat_depth**
++ **llat_pressure**
++ **llat_latitude**
++ **llat_longitude**
 
 ### profile-sensor_defs.json
 
